@@ -1,7 +1,4 @@
 use derive_more::{Add, AddAssign};
-use itertools::Itertools;
-use std::collections::HashMap;
-use std::ops::AddAssign;
 
 pub fn solve_part(content: &str) -> eyre::Result<usize> {
     #[derive(Eq, PartialEq, Clone, Copy)]

@@ -1,5 +1,4 @@
 use derive_more::{Add, AddAssign, Mul, MulAssign};
-use itertools::Itertools;
 use std::collections::HashMap;
 use std::fmt::Display;
 use std::fmt::Write;
@@ -98,7 +97,6 @@ pub fn solve_part(content: &str) -> eyre::Result<usize> {
                     (waypoint, distance)
                 })
                 .max_by_key(|(_waypoint, distance)| *distance)
-                .map(|(waypoint, distance)| (waypoint, distance))
                 .and_then(|(waypoint, distance)| {
                     self.bag
                         .remove(&waypoint)
