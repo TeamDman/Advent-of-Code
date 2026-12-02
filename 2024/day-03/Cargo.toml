@@ -1,0 +1,15 @@
+[package]
+name = "day-03"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+common = { path = "../common" }
+itertools = "0.12.0"
+num = "0.4.3"
+burn = { version = "0.15.0", features = ["wgpu"] }
+rayon = "1.8.0"
+regex = "1.11.1"
+burn-tch = "0.15.0"
