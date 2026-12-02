@@ -1,0 +1,4 @@
+# Advent of Code puzzle inputs stay local.
+/[0-9][0-9][0-9][0-9]/**/input.txt
+/[0-9][0-9][0-9][0-9]/**/_input.txt
+/2022/[0-9][0-9].txt
