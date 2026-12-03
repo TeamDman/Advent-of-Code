@@ -1,10 +1,7 @@
 use derive_more::{Add, Sub};
 use eyre::{OptionExt, ensure};
-use itertools::Itertools;
-use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::hash::Hash;
-use std::num::NonZeroUsize;
-use std::ops::AddAssign;
 
 pub fn solve_part(content: &str) -> eyre::Result<usize> {
     #[derive(Debug, Clone, Copy, PartialEq, Eq, Ord, PartialOrd, Add, Sub, Hash)]
@@ -29,7 +26,12 @@ pub fn solve_part(content: &str) -> eyre::Result<usize> {
     impl PartialEq for Square {
         fn eq(&self, other: &Self) -> bool {
             let mut corners1 = [self.corner_1, self.corner_2, self.corner_3, self.corner_4];
-            let mut corners2 = [other.corner_1, other.corner_2, other.corner_3, other.corner_4];
+            let mut corners2 = [
+                other.corner_1,
+                other.corner_2,
+                other.corner_3,
+                other.corner_4,
+            ];
             corners1.sort();
             corners2.sort();
             corners1 == corners2
@@ -84,10 +86,10 @@ pub fn solve_part(content: &str) -> eyre::Result<usize> {
                     y: dist.x,
                 };
             let bottom_right = bottom_left + dist;
-            if trees.get(&bottom_left).is_none() {
+            if !trees.contains(&bottom_left) {
                 continue;
             }
-            if trees.get(&bottom_right).is_none() {
+            if !trees.contains(&bottom_right) {
                 continue;
             }
             squares.insert(Square {

@@ -1,8 +1,6 @@
 use eyre::{OptionExt, ensure};
-use itertools::Itertools;
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet};
 use std::num::NonZeroUsize;
-use std::ops::AddAssign;
 
 pub fn solve_part(content: &str) -> eyre::Result<usize> {
     #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Ord, PartialOrd)]
@@ -50,7 +48,7 @@ pub fn solve_part(content: &str) -> eyre::Result<usize> {
         .collect();
     let mut squares: BTreeSet<Square> = Default::default();
     for top_left in trees.iter().cloned() {
-        for offset in 1..=(grid_size.x-top_left.x) {
+        for offset in 1..=(grid_size.x - top_left.x) {
             let (Some(_top_right), Some(_bottom_left), Some(_bottom_right)) = (
                 trees.get(&Coord {
                     x: top_left.x + offset,
@@ -80,10 +78,9 @@ pub fn solve_part(content: &str) -> eyre::Result<usize> {
 mod tests {
     use crate::part1::solve_part;
 
-
     fn assert_square_count(map: &str, expected: usize) {
-        let actual =
-            solve_part(map).unwrap_or_else(|err| panic!("Could not count squares in:\n{map}\n{err}"));
+        let actual = solve_part(map)
+            .unwrap_or_else(|err| panic!("Could not count squares in:\n{map}\n{err}"));
         assert_eq!(actual, expected, "Unexpected square count for:\n{map}");
     }
 
